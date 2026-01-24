@@ -8,7 +8,11 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
+    war
 }
+
+group = "com.agrosoy"
+version = "1.0-SNAPSHOT"
 
 repositories {
     // Use Maven Central for resolving dependencies.
@@ -16,8 +20,19 @@ repositories {
 }
 
 dependencies {
+    // Use Jakarta EE
+    // Example dependencies
+    implementation("jakarta.servlet:jakarta.servlet-api:6.1.0")
+
+    // Provided dependencies
+    providedCompile ("jakarta.platform:jakarta.jakartaee-api:10.0.0")
+
     // Use JUnit test framework.
-    testImplementation(libs.junit)
+    testImplementation(platform("org.junit:junit-bom:6.0.2"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+
+    // JUnit Runtime Only
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     // This dependency is used by the application.
     implementation(libs.guava)
@@ -32,5 +47,9 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = "org.example.App"
+    mainClass = "com.agrosoy.App"
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
